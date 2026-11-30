@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificación de Inglés - Universidad La Salle</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #004d99;
+            --accent-color: #cc0033;
+            --light-bg: #f8f9fa;
+            --text-dark: #343a40;
+            --text-light: #6c757d;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 20px;
+        }
+
+        .header img {
+            height: auto;
+            max-width: 48%;
+        }
+
+        .title-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        h2 {
+            color: var(--accent-color);
+            font-size: 1.8em;
+            font-weight: 700;
+            margin-top: 5px;
+            margin-bottom: 5px;
+        }
+
+        h3 {
+            color: var(--text-dark);
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-top: 15px;
+            text-align: justify;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            margin-top: 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            text-align: center;
+            transition: background-color 0.3s ease, transform 0.2s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+        }
+
+        .btn-green {
+            background-color: #28a745;
+            color: white;
+            border: none;
+        }
+
+        .btn-green:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+            margin-bottom: 40px;
+        }
+
+        .step-card {
+            background: var(--light-bg);
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #dee2e6;
+            transition: box-shadow 0.3s;
+        }
+
+        .step-card:hover {
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .step-number {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: white;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .step-title {
+            font-size: 1.3em;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        table th, table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        table th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .section-header {
+            text-align: center;
+            color: var(--primary-color);
+            font-size: 1.8em;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed var(--text-light);
+        }
+
+        .results-section {
+            background-color: var(--light-bg);
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid var(--accent-color);
+        }
+
+        /* === INICIO CAMBIOS POP-UP === */
+        .popup {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .popup-content {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 400px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .popup-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .popup-content p {
+            margin-bottom: 20px;
+        }
+        /* === FIN CAMBIOS POP-UP === */
+
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 10px;
+            }
+            .container {
+                padding: 20px;
+            }
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            .header img {
+                max-width: 60%;
+            }
+            /* === INICIO CAMBIO POPUP RESPONSIVE === */
+            .popup-content {
+                width: 90%;
+                max-width: 320px;
+            }
+            /* === FIN CAMBIO POPUP RESPONSIVE === */
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <img src="https://lvsihmx.github.io/certificadoih/img/LOGOIHB.jpg" alt="Logo International House" />
+        <img src="https://lvsihmx.github.io/convocatoria/img/logosalle.png" alt="Logo Universidad Humanitas" />
+    </div>
+
+    <div class="title-section">
+        <h1>CERTIFICACIÓN DE INGLÉS</h1>
+        <h2 style="color: var(--accent-color);"></h2>
+        <h2 style="color: var(--primary-color);">UNIVERSIDAD LA SALLE.</h2>
+    </div>
+
+    <div class="steps-grid">
+        <div class="step-card">
+            <div class="step-header">
+                <span class="step-number">1</span>
+                <span class="step-title">Ingresa al grupo de whatsapp.</span>
+            </div>
+            <p><strong>IMPORTANTE:</strong> En este grupo responderemos todas las dudas.</p>
+   <p>
+            <a href="https://chat.whatsapp.com/Ha6iR0dMdsu333mvWILikA" class="btn btn-green">Da clic para ingresar al grupo de whatsapp</a>
+        </p>
+           
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <span class="step-number">2</span>
+                <span class="step-title">Realiza tu Pago.</span>
+            </div>
+            <p>El pago debe realizarse en una sola exhibición.Cuentas hasta el 22 de diciembre para presentar en marzo 2027.</p>
+            <p style="color: var(--accent-color); font-weight: 700;">Asegúrate de guardar tu comprobante de pago.</p>
+            
+            <!-- === INICIO CAMBIO POP-UP === -->
+            <button class="btn btn-green" id="btnPago">IR AL LINK DE PAGO</button>
+
+            <div class="popup" id="popup">
+                <div class="popup-content">
+                    <h3>Atención</h3>
+                    <p>Cuando realices el pago, regresa a este link para tu registro.</p>
+                    <button class="btn btn-green" id="btnAceptar">Aceptar</button>
+                </div>
+            </div>
+            <!-- === FIN CAMBIO POP-UP === -->
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <span class="step-number">3</span>
+                <span class="step-title">Registro y Documentos</span>
+            </div>
+            <p>Para este paso, ya debes contar con tu comprobante de pago y tu identificación oficial <p style="color: var(--accent-color); font-weight: 700;"> <strong>vigente</strong> </p>(solo se acepta INE o PASAPORTE).
+        
+            <a href="" class="btn btn-green">Da clic para iniciar registro.</a>
+        </div>
+    </div>
+
+    <h2 class="section-header">Fechas</h2>
+LA fecha del examen será entre el 25 y  29 de marzo 2027 por confirmar 
+
+    <h2 class="section-header">Confirmación</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Habilidad </th>
+              
+
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Escrito</td>
+                <td>Para todos los exámenes la fecha y horario exactos se dan una semana antes, en caso de que no te llegará la confirmación envía mensaje de whatsapp al 5569316461</td>
+                
+            </tr>
+            <tr>
+                <td>Oral</td>
+                <td>No aplica
+            </tr>
+        </tbody>
+    </table>
+
+    <h2 class="section-header">Entrega de Certificado y Resultados (IELTS)</h2>
+    <div class="results-section">
+
+        <p>Para el examen IELTS una vez realizado el examen, aproximadamente 5 días hábiles después, recibirás un correo electrónico para revisar tus resultados. Si no recibes el correo, no te preocupes, podrás recoger tu certificado en el campus.</p>
+
+<p>Para el caso de Cambridge en tu hoja de horarios viene un link de registro por cada candidato, guarda tu usuario y contraseña</p>
+
+        <p>El certificado físico se envia al campus.</p>
+<p>Para Cambridge tkt no aplica debe esperar a obtener el certificado.</p>
+        <p><strong>CONFIDENCIALIDAD:</strong> Solo el candidato tiene acceso a sus resultados. Ninguna otra persona o área tiene esta información personal y confidencial.</p>
+        <p>El certificado físico se envia al campus.</p>
+        <p>
+        <p>
+            <a href="https://lvsihmx.github.io/certificadoih/img/reielts.pdf" class="btn btn-green">VER GUÍA PARA CONSULTAR RESULTADOS</a>
+        </p>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+</div>
+
+<!-- === INICIO SCRIPT POP-UP === -->
+<script>
+    const btnPago = document.getElementById('btnPago');
+    const popup = document.getElementById('popup');
+    const btnAceptar = document.getElementById('btnAceptar');
+    const pagoLink = "https://";
+
+    btnPago.addEventListener('click', () => {
+        popup.style.display = 'flex';
+    });
+
+   btnAceptar.addEventListener('click', () => {
+    popup.style.display = 'none';   // 👈 OCULTA EL POPUP
+    window.open(pagoLink, "_blank");
+
+    });
+
+    // Cierra el pop-up al hacer clic fuera del contenido
+    window.addEventListener('click', (e) => {
+        if (e.target === popup) {
+            popup.style.display = 'none';
+        }
+    });
+</script>
+<!-- === FIN SCRIPT POP-UP === -->
+
+
+<script>
+    document.querySelectorAll('a[href]').forEach(link => {
+        const url = link.getAttribute('href');
+        if (url.startsWith('http')) {
+            link.setAttribute('target', '_blank');
+            link.setAttribute('rel', 'noopener noreferrer');
+        }
+    });
+</script>
+
+
+</body>
+</html>
